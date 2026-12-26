@@ -1,6 +1,13 @@
-# 白鹄动画官方网站
+# Baihu Animation Official Website
 
 <div align="center">
+
+<p align="center">
+  <strong>English</strong> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.zh-TW.md">繁體中文</a> ·
+  <a href="README.ja-JP.md">日本語</a>
+</p>
 
 ![Vue 3](https://img.shields.io/badge/Vue-3.5-4FC08D?logo=vue.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
@@ -8,115 +15,115 @@
 ![Code License](https://img.shields.io/badge/code-MIT-blue)
 ![Content License](https://img.shields.io/badge/content-Private-red)
 
-**杭州白鹄动画有限公司官方网站** — 日式极简风格的动画制作工作室线上名片
+**Official website of Hangzhou Baihu Animation Co., Ltd.** — An online card for a Japanese-style 2D animation production studio
 
-[🌐 在线预览](https://www.baihu-animation.com) · [📖 设计文档](DESIGN.md)
+[🌐 Live Site](https://www.baihu-animation.com) · [📖 Design Docs](DESIGN.md)
 
 </div>
 
 ---
 
-## 📋 项目简介
+## 📋 Overview
 
-白鹄动画（Baihu Animation）是一家位于杭州的日式二维动画制作工作室，核心成员来自 Sunrise、MAPPA、J.C.STAFF 等日本顶级动画公司。
+Baihu Animation is a Japanese-style 2D animation production studio based in Hangzhou. Its core members come from leading Japanese animation companies such as Sunrise, MAPPA, and J.C.STAFF.
 
-本网站采用**日系极简主义**设计理念，以极克制的视觉语言建立专业信任感，目标受众为日本动画制作公司及合作伙伴。网站支持简体中文、繁体中文、英文、日文四种语言，提供作品展示、公司介绍、新闻动态、人才招聘等功能。
+The site adopts **Japanese minimalism**, using a highly restrained visual language to build professional trust with Japanese animation studios and partners. It supports Simplified Chinese, Traditional Chinese, English, and Japanese, and features a works showcase, studio profile, news, and recruitment.
 
-### ✨ 核心特性
+### ✨ Key Features
 
-- 🎨 **日系极简设计** — 受传统书道与日式活版印刷影响，大量留白，字体即主角
-- 🌍 **多语言国际化** — zh-CN / zh-TW / en-US / ja-JP 四语，自研轻量 i18n（零运行时依赖）
-- 🌓 **明暗双主题** — 跟随系统偏好并可手动切换，选择持久化到 localStorage
-- 📱 **完全响应式** — Desktop First，桌面端 10px 基准字号，超大屏按 `calc(100vw / 192)` 缩放
-- ⚡ **按需加载** — 路由级懒加载 + 手动分包（vendor / libs），首页 gzip 约 69 KB
-- 🔍 **SEO 内建** — 每页独立 title/description，自动注入 OG/Twitter 与 JSON-LD 结构化数据
-- 🎭 **克制动效** — 统一缓动曲线，无过度表演
+- 🎨 **Japanese minimalist design** — Influenced by traditional calligraphy and Japanese letterpress, generous whitespace, typography as the protagonist
+- 🌍 **Four languages** — zh-CN / zh-TW / en-US / ja-JP, with a lightweight custom i18n implementation (zero runtime dependency)
+- 🌓 **Dark & light themes** — Follows the system preference with manual override, persisted in `localStorage`
+- 📱 **Fully responsive** — Desktop First with a 10px base font size, scaling via `calc(100vw / 192)` on ultra-wide screens
+- ⚡ **On-demand loading** — Route-level lazy loading + manual chunking (`vendor` / `libs`); home page ~69 KB gzipped
+- 🔍 **Built-in SEO** — Per-page title/description, automatic OG/Twitter tags and JSON-LD structured data
+- 🎭 **Restrained motion** — Unified easing curve, no exaggerated effects
 
 ---
 
-## 🖼️ 网站预览
+## 🖼️ Site Preview
 
 <p align="center">
-  <img src="docs/screenshots/home-dark.png" alt="白鹄动画官网首页（深色主题）" width="49%">
-  <img src="docs/screenshots/home-light.png" alt="白鹄动画官网首页（浅色主题）" width="49%">
+  <img src="docs/screenshots/home-dark.png" alt="Baihu Animation homepage (dark theme)" width="49%">
+  <img src="docs/screenshots/home-light.png" alt="Baihu Animation homepage (light theme)" width="49%">
 </p>
 
 ---
 
-## 🛠️ 技术栈
+## 🛠️ Tech Stack
 
-### 运行时依赖
+### Runtime Dependencies
 
-| 依赖 | 版本 | 说明 |
+| Dependency | Version | Purpose |
 | --- | --- | --- |
-| [Vue](https://vuejs.org/) | ^3.5.32 | Composition API，`<script setup>` |
-| [Vue Router](https://router.vuejs.org/) | ^5.0.4 | **History 模式**，Cloudflare Workers SPA fallback |
-| [normalize.css](https://necolas.github.io/normalize.css/) | ^8.0.1 | CSS 重置 |
+| [Vue](https://vuejs.org/) | ^3.5.32 | Composition API, `<script setup>` |
+| [Vue Router](https://router.vuejs.org/) | ^5.0.4 | **History mode**, Cloudflare Workers SPA fallback |
+| [normalize.css](https://necolas.github.io/normalize.css/) | ^8.0.1 | CSS reset |
 
-> **国际化为自研实现**，不依赖 vue-i18n。核心逻辑在 `src/composables/useI18n.ts`，以 Vue 插件形式注入
-> （`src/plugins/simple-i18n.ts`），API 兼容 vue-i18n 的使用习惯。选型理由：四语言、键数量可控，
-> 无需引入 30+ KB 运行时与编译期依赖。
+> **i18n is custom-built**, not `vue-i18n`. Core logic lives in `src/composables/useI18n.ts` and is injected as a Vue plugin
+> (`src/plugins/simple-i18n.ts`) with a vue-i18n-compatible API. Rationale: four languages with a manageable number of keys
+> do not justify a 30+ KB runtime plus compile-time dependency.
 
-### 开发依赖
+### Dev Dependencies
 
-| 依赖 | 版本 | 说明 |
+| Dependency | Version | Purpose |
 | --- | --- | --- |
-| [Vite](https://vite.dev/) | ^8.0.8 | 构建工具 |
-| TypeScript | ~6.0.2 | 类型系统 |
-| [Sass](https://sass-lang.com/) | ^1.99.0 | 样式预处理（`lang="scss"`） |
-| [vue-tsc](https://github.com/vuejs/language-tools) | ^3.2.6 | SFC 类型检查 |
-| ESLint | ^10.2.0 | 代码检查（flat config） |
-| Prettier | 3.8.2 | 代码格式化 |
-| vite-plugin-vue-devtools | ^8.1.1 | 仅开发环境加载 |
+| [Vite](https://vite.dev/) | ^8.0.8 | Build tool |
+| TypeScript | ~6.0.2 | Type system |
+| [Sass](https://sass-lang.com/) | ^1.99.0 | CSS preprocessing (`lang="scss"`) |
+| [vue-tsc](https://github.com/vuejs/language-tools) | ^3.2.6 | SFC type checking |
+| ESLint | ^10.2.0 | Linting (flat config) |
+| Prettier | 3.8.2 | Code formatting |
+| vite-plugin-vue-devtools | ^8.1.1 | Development only |
 
-### 设计相关资源
+### Design Assets
 
-- **字体**：Google Fonts（`Shippori Mincho` / `Noto Serif SC` / `DM Sans` / `Noto Sans SC` / `DM Mono`），
-  在 `src/App.vue` 中通过 `@import` 引入；`index.html` 已配置 `preconnect` 提前建连
-- **图标**：内联 SVG + `src/assets/sns/` 静态图标
-- **无自动导入**：未使用 `unplugin-auto-import` / `unplugin-vue-components`，依赖均显式 `import`
+- **Fonts**: Google Fonts (`Shippori Mincho` / `Noto Serif SC` / `DM Sans` / `Noto Sans SC` / `DM Mono`),
+  imported in `src/App.vue` via `@import`; `index.html` preconnects to the font hosts
+- **Icons**: Inline SVG + static icons in `src/assets/sns/`
+- **No auto-imports**: `unplugin-auto-import` / `unplugin-vue-components` are not used; all dependencies are explicitly imported
 
 ---
 
-## 📁 项目结构
+## 📁 Project Structure
 
 ```
 baihu_web/
-├── .github/workflows/       # CI：ci.yml（检查+构建）、size.yml（产物体积）、auto-release.yml
-├── public/                  # favicon.ico、robots.txt、sitemap.xml
+├── .github/workflows/       # CI: ci.yml (checks + build), size.yml (bundle size), auto-release.yml
+├── public/                  # favicon.ico, robots.txt, sitemap.xml
 ├── src/
-│   ├── assets/              # 静态资源（logo、favicon、sns 图标）
-│   │   └── sns/             # 社交平台图标
-│   ├── components/          # 全局组件
+│   ├── assets/              # Static assets (logo, favicon, SNS icons)
+│   │   └── sns/             # Social platform icons
+│   ├── components/          # Global components
 │   │   ├── HeaderComponent.vue
 │   │   ├── FooterComponent.vue
-│   │   └── home/            # 首页区块组件
+│   │   └── home/            # Home page sections
 │   │       ├── HeroSection.vue
 │   │       ├── MarqueeSection.vue
 │   │       ├── ServicesSection.vue
 │   │       ├── FeaturedWorksSection.vue
 │   │       ├── AboutPreviewSection.vue
 │   │       └── RecruitCta.vue
-│   ├── composables/         # 组合式函数
-│   │   ├── useI18n.ts       # 轻量 i18n 核心（响应式 locale、t()、回退）
-│   │   ├── useTheme.ts      # 明暗主题切换与持久化
-│   │   ├── useSeoMeta.ts    # meta / OG / canonical / hreflang / JSON-LD 注入
-│   │   └── useRouterPrefetch.ts # 路由级预取
-│   ├── data/                # 静态数据
-│   │   ├── works.ts         # 参与作品
-│   │   ├── news.ts          # 新闻动态
-│   │   ├── recruitment.ts   # 招聘岗位
-│   │   └── nav.ts           # 导航结构
-│   ├── locales/             # 语言包（各约 270 行）
-│   │   ├── zh-CN.ts         # 简体中文
-│   │   ├── zh-TW.ts         # 繁体中文
-│   │   ├── en-US.ts         # 英文
-│   │   └── ja-JP.ts         # 日文
+│   ├── composables/         # Composables
+│   │   ├── useI18n.ts       # Lightweight i18n core (reactive locale, t(), fallback)
+│   │   ├── useTheme.ts      # Theme switching and persistence
+│   │   ├── useSeoMeta.ts    # meta / OG / canonical / hreflang / JSON-LD injection
+│   │   └── useRouterPrefetch.ts # Route-level prefetching
+│   ├── data/                # Static data
+│   │   ├── works.ts         # Participating works
+│   │   ├── news.ts          # News
+│   │   ├── recruitment.ts   # Open positions
+│   │   └── nav.ts           # Navigation structure
+│   ├── locales/             # Locale files (~270 lines each)
+│   │   ├── zh-CN.ts         # Simplified Chinese
+│   │   ├── zh-TW.ts         # Traditional Chinese
+│   │   ├── en-US.ts         # English
+│   │   └── ja-JP.ts         # Japanese
 │   ├── plugins/
-│   │   └── simple-i18n.ts   # i18n Vue 插件（注入 $t / $locale / provide）
-│   ├── router/index.ts      # 路由表 + 每页 SEO 元数据 + 滚动行为
-│   ├── types/               # 类型声明与模块扩展
-│   ├── views/               # 页面组件（均懒加载）
+│   │   └── simple-i18n.ts   # i18n Vue plugin (injects $t / $locale / provide)
+│   ├── router/index.ts      # Routes + per-page SEO metadata + scroll behavior
+│   ├── types/               # Type declarations and module augmentations
+│   ├── views/               # Page components (all lazy-loaded)
 │   │   ├── HomeView.vue
 │   │   ├── WorksView.vue
 │   │   ├── AboutView.vue
@@ -124,95 +131,95 @@ baihu_web/
 │   │   ├── JoinView.vue
 │   │   ├── ContactView.vue
 │   │   └── NotFoundView.vue
-│   ├── App.vue              # 根组件（Design Tokens、全局样式、字体加载）
-│   └── main.ts              # 应用入口
-├── BUILD.md                 # 构建与部署说明
-├── DESIGN.md                # 设计规范
-├── RULES.md                 # 代码规范约定
-├── CLAUDE.md                # AI 助手上下文
-├── I18N_MIGRATION.md        # 国际化迁移说明
-├── index.html               # HTML 模板（含 SEO meta、字体预连接、JSON-LD）
-├── wrangler.jsonc           # Cloudflare Workers 配置（SPA fallback）
-├── worker.js                # Cloudflare Workers 静态资源入口
-├── vite.config.ts           # Vite 配置
+│   ├── App.vue              # Root component (Design Tokens, global styles, font loading)
+│   └── main.ts              # Application entry
+├── BUILD.md                 # Build and deployment guide
+├── DESIGN.md                # Design specification
+├── RULES.md                 # Coding conventions
+├── CLAUDE.md                # AI assistant context
+├── I18N_MIGRATION.md        # i18n migration notes
+├── index.html               # HTML template (SEO meta, font preconnect, JSON-LD)
+├── wrangler.jsonc           # Cloudflare Workers config (SPA fallback)
+├── worker.js                # Cloudflare Workers static asset entry
+├── vite.config.ts           # Vite config
 └── package.json
 ```
 
 ---
 
-## 🚀 快速开始
+## 🚀 Quick Start
 
-### 环境要求
+### Requirements
 
 - **Node.js >= 22**
-- **Yarn 1.22.x**（仓库锁定 `yarn@1.22.22`，请勿混用 npm）
+- **Yarn 1.22.x** (locked to `yarn@1.22.22`; do not mix with npm)
 
-### 安装依赖
+### Install
 
 ```bash
 yarn install
 ```
 
-> 首次安装若报网络超时，可临时走代理：
+> If the first install times out on the network, you can temporarily use a proxy:
 > `HTTP_PROXY=http://127.0.0.1:7892 HTTPS_PROXY=http://127.0.0.1:7892 yarn install`
 
-### 开发模式
+### Development
 
 ```bash
 yarn dev
 ```
 
-访问 http://localhost:5173 。开发环境会自动加载 Vue DevTools。
+Visit http://localhost:5173 . Vue DevTools loads automatically in development.
 
-### 生产构建
+### Production Build
 
 ```bash
-# 类型检查 + 构建（推荐，与 CI 一致）
+# Type-check + build (recommended, matches CI)
 yarn build
 
-# 仅构建，跳过类型检查
+# Build only, skip type-check
 yarn build-only
 
-# 本地预览构建产物
+# Preview the production build locally
 yarn preview
 ```
 
-构建产物输出到 `dist/`，产物文件名带 8 位内容哈希，便于长期缓存。
+Build output goes to `dist/`, with 8-character content hashes in filenames for long-term caching.
 
-### 代码质量
+### Code Quality
 
 ```bash
-yarn lint         # ESLint 检查并自动修复
-yarn format       # Prettier 格式化 src/
-yarn type-check   # 仅类型检查
+yarn lint         # ESLint check with auto-fix
+yarn format       # Prettier format src/
+yarn type-check   # Type-check only
 ```
 
-### 清理
+### Cleanup
 
 ```bash
-yarn clean        # 删除 dist/
-yarn clean:node   # 删除 node_modules/
+yarn clean        # Remove dist/
+yarn clean:node   # Remove node_modules/
 ```
 
 ---
 
-## 🎨 设计规范
+## 🎨 Design System
 
-> 设计变量的唯一权威定义在 **`src/App.vue` 的 `<style>` 段**（Design Tokens）。修改样式请以该处为准。
+> The single source of truth for design variables is the **`<style>` block of `src/App.vue`** (Design Tokens). Update styles there.
 
-### 色彩系统
+### Color Palette
 
 ```css
 :root,
 [data-theme='dark'] {
-  --c-bg: #0a0a0a;         /* 主背景：近乎纯黑 */
-  --c-surface: #111111;    /* 卡片 / 区块表面 */
-  --c-surface-2: #181818;  /* 次级表面 */
-  --c-border: #242424;     /* 分割线 / 边框 */
-  --c-muted: #444444;      /* 占位文字 */
-  --c-secondary: #888888;  /* 辅助说明文字 */
-  --c-primary: #e8e4dc;    /* 主文字：暖调米白 */
-  --c-accent: #c4a35a;     /* 点缀色：古铜金 */
+  --c-bg: #0a0a0a;         /* Main background: near-black */
+  --c-surface: #111111;    /* Card / section surface */
+  --c-surface-2: #181818;  /* Secondary surface */
+  --c-border: #242424;     /* Dividers / borders */
+  --c-muted: #444444;      /* Placeholder text */
+  --c-secondary: #888888;  /* Secondary text */
+  --c-primary: #e8e4dc;    /* Primary text: warm off-white */
+  --c-accent: #c4a35a;     /* Accent: bronze gold */
   --c-accent-hover: #d4b36a;
 }
 
@@ -221,23 +228,23 @@ yarn clean:node   # 删除 node_modules/
   --c-surface: #f7f7f5;
   --c-border: #e2e2df;
   --c-primary: #1a1a1a;
-  /* accent 与暗色主题一致 */
+  /* accent is shared with the dark theme */
 }
 ```
 
-> ⚠️ 变量前缀是 `--c-*`，不是 `--color-*`。
+> ⚠️ The variable prefix is `--c-*`, not `--color-*`.
 
-### 字体系统
+### Typography
 
-| 用途 | 变量 | 字体栈 | 字重 |
+| Role | Variable | Font stack | Weights |
 | --- | --- | --- | --- |
-| 展示 / 标题 | `--font-display` | `Shippori Mincho`, `Noto Serif SC`, serif | 300 / 400 / 600 |
-| 正文 / 导航 | `--font-body` | `DM Sans`, `Noto Sans SC`, sans-serif | 200 / 300 / 400 |
-| 标签 / 数字 | `--font-mono` | `DM Mono`, monospace | 300 / 400 |
+| Display / headings | `--font-display` | `Shippori Mincho`, `Noto Serif SC`, serif | 300 / 400 / 600 |
+| Body / navigation | `--font-body` | `DM Sans`, `Noto Sans SC`, sans-serif | 200 / 300 / 400 |
+| Labels / numbers | `--font-mono` | `DM Mono`, monospace | 300 / 400 |
 
-### 响应式缩放
+### Responsive Scaling
 
-桌面端使用 10px 基准字号；1920px 以上基于视口宽度线性放大，配合 rem 单位实现全站等比响应式：
+Desktop uses a 10px base font size; above 1920px it scales linearly with viewport width, paired with `rem` units for proportional layout:
 
 ```css
 html {
@@ -251,57 +258,56 @@ html {
 }
 ```
 
-### 动效
+### Motion
 
-| Token | 值 | 用途 |
+| Token | Value | Purpose |
 | --- | --- | --- |
-| `--duration-fast` | `200ms` | hover、颜色过渡 |
-| `--duration-base` | `600ms` | 区块入场 |
-| `--duration-slow` | `1000ms` | Hero 入场 |
-| `--ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | 统一缓动 |
+| `--duration-fast` | `200ms` | hover, color transitions |
+| `--duration-base` | `600ms` | section entrance |
+| `--duration-slow` | `1000ms` | Hero entrance |
+| `--ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | unified easing |
 
-跑马灯使用 `35s linear infinite`，禁用弹跳、旋转、缩放出现等过度动效。
+The marquee runs `35s linear infinite`; bouncy, rotating, and scale-in effects are avoided.
 
-详细规范见 [DESIGN.md](DESIGN.md)。
+See [DESIGN.md](DESIGN.md) for full details.
 
 ---
 
-## 📄 路由
+## 📄 Routing
 
-采用 History 模式（`createWebHistory`），由 Cloudflare Workers 的
-`not_found_handling: "single-page-application"` 回退到 `index.html`。
+Uses History mode (`createWebHistory`) with Cloudflare Workers' `not_found_handling: "single-page-application"` falling back to `index.html`.
 
-| 路径 | 名称 | 页面 | 懒加载 |
+| Path | Name | Page | Lazy-loaded |
 | --- | --- | --- | --- |
-| `/` | home | 首页 | ✅ |
-| `/works` | works | 参与作品 | ✅ |
-| `/about` | about | 关于我们 | ✅ |
-| `/news` | news | 最新动态 | ✅ |
-| `/join` | join | 加入我们 | ✅ |
-| `/contact` | contact | 联系我们 | ✅ |
-| `/*` | not-found | 404 回退 | ✅ |
+| `/` | home | Home | ✅ |
+| `/works` | works | Works | ✅ |
+| `/about` | about | About | ✅ |
+| `/news` | news | News | ✅ |
+| `/join` | join | Careers | ✅ |
+| `/contact` | contact | Contact | ✅ |
+| `/*` | not-found | 404 fallback | ✅ |
 
-每条路由在 `src/router/index.ts` 的 `PAGE_SEO` 中携带独立 SEO 元数据，路由切换时由 `setupRouterSeo` 自动注入 `document`。
+Each route carries its own SEO metadata in `PAGE_SEO` (`src/router/index.ts`), injected into `document` by `setupRouterSeo` on navigation.
 
-> 分享图统一使用 `public/og-image.png`（1200×630）。如需按页面区分，可再补充 `/og-*.jpg`
-> 并更新 `PAGE_SEO` 中的 `ogImage`。
+> Social share image: `public/og-image.png` (1200×630). To differentiate per page, add `/og-*.jpg`
+> and update `ogImage` in `PAGE_SEO`.
 >
 ---
 
-## 🌍 国际化
+## 🌍 Internationalization
 
-### 语言检测优先级
+### Locale Detection Priority
 
-1. URL 查询参数 `?lang=ja-JP`（便于分享和 SEO）
-2. `localStorage` 中持久化的用户选择
-3. 浏览器语言（`navigator.language`）
-   - `zh-*` 且含 `Hant` / `TW` / `HK` → `zh-TW`，其余 → `zh-CN`
-   - `ja-*` → `ja-JP`，`en-*` → `en-US`
-4. 回退默认 `zh-CN`
+1. URL query parameter `?lang=ja-JP` (for sharing and SEO)
+2. User choice persisted in `localStorage`
+3. Browser language (`navigator.language`)
+   - `zh-*` with `Hant` / `TW` / `HK` → `zh-TW`, otherwise → `zh-CN`
+   - `ja-*` → `ja-JP`, `en-*` → `en-US`
+4. Fallback to `zh-CN`
 
-翻译键缺失时回退到 `zh-CN`。用户切换语言后会写入 `localStorage`，优先级高于浏览器检测。
+Missing translation keys fall back to `zh-CN`. A user's explicit choice is saved to `localStorage` and takes precedence over browser detection.
 
-### 在组件中使用
+### Usage in Components
 
 ```vue
 <script setup lang="ts">
@@ -316,52 +322,52 @@ const { t, locale, setLocale } = useI18n()
 </template>
 ```
 
-`<script setup>` 中也可直接使用注入的全局属性 `$t` / `$locale` / `$setLocale`。
+The injected global properties `$t` / `$locale` / `$setLocale` are also available in `<script setup>`.
 
-### 添加新语言
+### Adding a Language
 
-1. 在 `src/locales/` 新建语言文件，复制现有结构并翻译（键需与 `zh-CN.ts` 保持一致）
-2. 在 `src/composables/useI18n.ts` 中三处登记：导入、`messages` 映射、`LOCALE_ORDER` / `LOCALE_LABEL`
-3. `Locale` 联合类型定义在 `src/composables/useI18n.ts`，新增语言需同步扩展该类型
-4. 在新语言包中补充 `seo.*`，用于该语言的 title / description / canonical / hreflang
+1. Create a new locale file in `src/locales/`, copying the existing structure and translating it (keys must match `zh-CN.ts`)
+2. Register it in three places in `src/composables/useI18n.ts`: the import, the `messages` map, and `LOCALE_ORDER` / `LOCALE_LABEL`
+3. Extend the `Locale` union type in `src/composables/useI18n.ts`
+4. Add `seo.*` keys in the new locale for title / description / canonical / hreflang
 
 ---
 
-## 🔧 配置说明
+## 🔧 Configuration
 
-### Vite（`vite.config.ts`）
+### Vite (`vite.config.ts`)
 
-| 配置 | 值 | 说明 |
+| Option | Value | Purpose |
 | --- | --- | --- |
-| `base` | `'/'` | Cloudflare Workers 根路径部署 |
-| `target` | `'esnext'` | 构建目标为现代浏览器 |
-| `cssTarget` | `'es2022'` | CSS 语法降级目标 |
-| `assetsInclude` | `['**/*.png', '**/*.svg']` | 额外识别的静态资源 |
-| `manualChunks` | `vendor` / `libs` | Vue 生态与其他第三方库分包 |
+| `base` | `'/'` | Root-path deployment on Cloudflare Workers |
+| `target` | `'esnext'` | Modern browser build target |
+| `cssTarget` | `'es2022'` | CSS downlevel target |
+| `assetsInclude` | `['**/*.png', '**/*.svg']` | Additional static asset extensions |
+| `manualChunks` | `vendor` / `libs` | Split Vue ecosystem from other third-party libraries |
 
 ### TypeScript
 
-- `tsconfig.json` — 根配置，引用下方两个子配置
-- `tsconfig.app.json` — 应用代码
-- `tsconfig.node.json` — Vite / ESLint 等 Node 侧
+- `tsconfig.json` — Root config referencing the two configs below
+- `tsconfig.app.json` — Application code
+- `tsconfig.node.json` — Vite / ESLint and other Node-side code
 
-### 浏览器兼容性
+### Browser Compatibility
 
-构建目标由 `vite.config.ts` 的 `build.target` / `cssTarget` 控制，当前面向现代浏览器。
+Controlled by `build.target` / `cssTarget` in `vite.config.ts`; currently targets modern browsers.
 
 ---
 
-## 📦 部署
+## 📦 Deployment
 
-构建产物为纯静态文件，`dist/` 可直接托管：
+The build output is pure static files in `dist/` and can be hosted directly:
 
-- **Vercel / Netlify** — 自动识别 Vite 项目，零配置
-- **GitHub Pages** — 参见仓库的 `gh-pages` 分支与 `auto-release.yml`
-- **Cloudflare Workers** — 使用仓库内 `wrangler.jsonc` + `worker.js`，支持 History 路由回退
-- **规范域名** — `baihu-animation.com` 301 到 `www.baihu-animation.com`
-- **Nginx** — 指向 `dist/` 并启用 gzip
+- **Vercel / Netlify** — Auto-detects Vite, zero configuration
+- **GitHub Pages** — See the `gh-pages` branch and `auto-release.yml`
+- **Cloudflare Workers** — Use `wrangler.jsonc` + `worker.js` in this repo for History-mode SPA fallback
+- **Canonical domain** — `baihu-animation.com` 301-redirects to `www.baihu-animation.com`
+- **Nginx** — Point at `dist/` and enable gzip
 
-History 模式需要 SPA fallback。Cloudflare Workers 已由 `wrangler.jsonc` 配置；Nginx 示例：
+History mode requires SPA fallback. Cloudflare Workers is already configured via `wrangler.jsonc`; Nginx example:
 
 ```nginx
 server {
@@ -377,7 +383,7 @@ server {
         try_files $uri $uri/ /index.html;
     }
 
-    # 带哈希的产物可长期缓存
+    # Hashed assets can be cached indefinitely
     location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg)$ {
         expires 1y;
         add_header Cache-Control "public, immutable";
@@ -389,43 +395,43 @@ server {
 
 ## 🔄 CI/CD
 
-| 工作流 | 触发 | 内容 |
+| Workflow | Trigger | Purpose |
 | --- | --- | --- |
-| `ci.yml` | push / PR → `master` | Node 22 + yarn cache，依次执行 `type-check`、`lint:check`、`format:check`、`build` |
-| `size.yml` | PR | 产物体积监控 |
-| `auto-release.yml` | tag | 构建并发布 |
+| `ci.yml` | push / PR → `master` | Node 22 + yarn cache; runs `type-check`, `lint:check`, `format:check`, `build` |
+| `size.yml` | PR | Bundle size monitoring |
+| `auto-release.yml` | tag | Build and publish |
 
-PR 需通过 `check` 与 `size` 两项检查方可合并。
-
----
-
-## 🤝 开发规范
-
-- **组件**：PascalCase（`HeroSection.vue`）
-- **组合式函数**：`use` 前缀（`useTheme.ts`）
-- **普通文件**：kebab-case
-- **变量 / 函数**：camelCase
-- **提交信息**：Conventional Commits（如 `fix(deps): ...`、`feat(home): ...`）
-- **样式**：`<style lang="scss">`，颜色一律引用 `--c-*` 变量，不写死色值
-- **类型安全**：所有代码须通过 `yarn type-check` 与 `yarn lint`
+PRs must pass both `check` and `size` before merging.
 
 ---
 
-## 📞 联系方式
+## 🤝 Development Conventions
 
-- **邮箱**：baihu_animation@163.com
-- **地址**：浙江省杭州市滨江区长河街道齐飞路 350 号 圆伦大厦 A 座 1901
-- **营业时间**：周一至周五 10:00 – 19:00（JST / CST）
+- **Components**: PascalCase (`HeroSection.vue`)
+- **Composables**: `use` prefix (`useTheme.ts`)
+- **Other files**: kebab-case
+- **Variables / functions**: camelCase
+- **Commit messages**: Conventional Commits (e.g. `fix(deps): ...`, `feat(home): ...`)
+- **Styles**: `<style lang="scss">`, always use `--c-*` variables for colors, never hard-coded values
+- **Type safety**: all code must pass `yarn type-check` and `yarn lint`
 
 ---
 
-## 📄 许可证
+## 📞 Contact
 
-本项目采用**分层授权**（完整条款见 [LICENSE](LICENSE)）：源代码按 MIT 许可开放，作品图片、品牌与文案等内容仍为私有。
+- **Email**: baihu_animation@163.com
+- **Address**: 浙江省杭州市滨江区长河街道齐飞路 350 号 圆伦大厦 A 座 1901
+- **Business hours**: Mon–Fri 10:00 – 19:00 (JST / CST)
 
-### 源代码（MIT License）
+---
 
-除下方「内容」所列资源外，本仓库中的源代码（Vue / TypeScript / 样式 / 构建与部署脚本）按 MIT 许可授权。
+## 📄 License
+
+This project uses **tiered licensing** (full terms in [LICENSE](LICENSE)): source code is licensed under MIT, while artwork, brand assets, and written content remain private.
+
+### Source Code (MIT License)
+
+Except for the resources listed under "Content" below, the source code in this repository (Vue / TypeScript / styles / build and deployment scripts) is licensed under MIT.
 
 Copyright (c) 2026 杭州白鹄动画有限公司
 
@@ -449,13 +455,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### 内容（私有，保留所有权利）
+### Content (Private, All Rights Reserved)
 
-以下资源不属于上述 MIT 授权范围，仍为白鹄动画或相应权利人所有，未经书面许可不得复制、改编或再分发：
+The following resources are excluded from the MIT license above and remain the property of Baihu Animation or their respective rights holders. They may not be copied, adapted, or redistributed without written permission:
 
-- **作品图片与名称**：`src/data/works.ts`、`src/components/home/FeaturedWorksSection.vue` 引用的 `photos.baihu-animation.com` 作品图及第三方动画作品名称
-- **品牌标识**：`src/assets/logo.png`、`public/logo.png`、`public/og-image.png` 等 logo、图标与视觉设计
-- **网站文案与资料**：`src/locales/` 中的公司介绍、新闻动态、招聘信息等，以及本 README 中的网站截图与展示内容
+- **Artwork and titles**: images hosted at `photos.baihu-animation.com` referenced by `src/data/works.ts` and `src/components/home/FeaturedWorksSection.vue`, and third-party animation titles
+- **Brand assets**: logos, icons, and visual design including `src/assets/logo.png`, `public/logo.png`, and `public/og-image.png`
+- **Site copy and materials**: studio profile, news, and recruitment text in `src/locales/`, as well as the site screenshots and showcase content in this README
 
 © 2025 杭州白鹄动画有限公司
 
@@ -463,7 +469,7 @@ SOFTWARE.
 
 <div align="center">
 
-**以匠心，赋每一帧以生命。**
+**Breathing life into every frame.**
 
 Made with ❤️ by Baihu Animation Team
 
