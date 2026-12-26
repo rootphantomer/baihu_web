@@ -234,7 +234,7 @@ export default {
   },
   footer: {
     copyright: 'Hangzhou Baihu Animation Co., Ltd.',
-    rights: 'All Rights Reserved.',
+    rights: 'Source code licensed under MIT; works, brand and content all rights reserved.',
   },
   header: {
     home: 'Home',

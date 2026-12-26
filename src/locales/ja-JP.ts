@@ -233,7 +233,7 @@ export default {
   },
   footer: {
     copyright: '杭州白鵠アニメーション株式会社',
-    rights: '無断転載禁止。',
+    rights: 'ソースコードは MIT ライセンス。作品・ブランド・本文は無断転載禁止。',
   },
   header: {
     home: 'ホーム',

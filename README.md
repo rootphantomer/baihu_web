@@ -5,7 +5,8 @@
 ![Vue 3](https://img.shields.io/badge/Vue-3.5-4FC08D?logo=vue.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8.0-646CFF?logo=vite&logoColor=white)
-![License](https://img.shields.io/badge/license-Private-red)
+![Code License](https://img.shields.io/badge/code-MIT-blue)
+![Content License](https://img.shields.io/badge/content-Private-red)
 
 **杭州白鹄动画有限公司官方网站** — 日式极简风格的动画制作工作室线上名片
 
@@ -30,6 +31,15 @@
 - ⚡ **按需加载** — 路由级懒加载 + 手动分包（vendor / libs），首页 gzip 约 69 KB
 - 🔍 **SEO 内建** — 每页独立 title/description，自动注入 OG/Twitter 与 JSON-LD 结构化数据
 - 🎭 **克制动效** — 统一缓动曲线，无过度表演
+
+---
+
+## 🖼️ 网站预览
+
+<p align="center">
+  <img src="docs/screenshots/home-dark.png" alt="白鹄动画官网首页（深色主题）" width="49%">
+  <img src="docs/screenshots/home-light.png" alt="白鹄动画官网首页（浅色主题）" width="49%">
+</p>
 
 ---
 
@@ -411,7 +421,41 @@ PR 需通过 `check` 与 `size` 两项检查方可合并。
 
 ## 📄 许可证
 
-本项目为白鹄动画私有项目，保留所有权利。
+本项目采用**分层授权**（完整条款见 [LICENSE](LICENSE)）：源代码按 MIT 许可开放，作品图片、品牌与文案等内容仍为私有。
+
+### 源代码（MIT License）
+
+除下方「内容」所列资源外，本仓库中的源代码（Vue / TypeScript / 样式 / 构建与部署脚本）按 MIT 许可授权。
+
+Copyright (c) 2026 杭州白鹄动画有限公司
+
+```text
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### 内容（私有，保留所有权利）
+
+以下资源不属于上述 MIT 授权范围，仍为白鹄动画或相应权利人所有，未经书面许可不得复制、改编或再分发：
+
+- **作品图片与名称**：`src/data/works.ts`、`src/components/home/FeaturedWorksSection.vue` 引用的 `photos.baihu-animation.com` 作品图及第三方动画作品名称
+- **品牌标识**：`src/assets/logo.png`、`public/logo.png`、`public/og-image.png` 等 logo、图标与视觉设计
+- **网站文案与资料**：`src/locales/` 中的公司介绍、新闻动态、招聘信息等，以及本 README 中的网站截图与展示内容
 
 © 2025 杭州白鹄动画有限公司
 

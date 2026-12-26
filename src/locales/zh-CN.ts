@@ -224,7 +224,7 @@ export default {
   },
   footer: {
     copyright: '杭州白鹄动画有限公司',
-    rights: '保留所有权利。',
+    rights: '源代码采用 MIT 许可；作品、品牌及文案内容保留所有权利。',
   },
   header: {
     home: '首页',

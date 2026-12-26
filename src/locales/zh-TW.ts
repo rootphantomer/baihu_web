@@ -224,7 +224,7 @@ export default {
   },
   footer: {
     copyright: '杭州白鵠動畫有限公司',
-    rights: '保留所有權利。',
+    rights: '原始碼採用 MIT 授權；作品、品牌及文案內容保留所有權利。',
   },
   header: {
     home: '首頁',
